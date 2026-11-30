@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { EASING, SPRINGS } from "@/config/motion";
 import { scrollToSection } from "@/lib/scroll";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 
 const navLinks = [
   { href: "#sobre", label: "A clínica" },
@@ -54,7 +55,7 @@ export function Header() {
             height={457}
             sizes="(max-width: 640px) 110px, 130px"
             priority
-            className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-11"
+            className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] dark:brightness-0 dark:invert dark:opacity-95 sm:h-11"
           />
         </a>
 
@@ -74,7 +75,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
+          <AnimatedThemeToggler duration={450} variant="circle" />
+
           <motion.a
             href={siteConfig.whatsappLinks.general}
             target="_blank"

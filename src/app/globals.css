@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-banner: var(--banner);
+  --color-banner-foreground: var(--banner-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
@@ -22,6 +26,29 @@
   --spacing-18: 4.5rem;
 }
 
+@theme inline {
+  --animate-marquee: marquee var(--duration, 35s) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 35s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+}
+
 :root {
   --radius: 1rem;
   --background: oklch(98.5% .006 250);
@@ -32,6 +59,8 @@
   --popover-foreground: oklch(26% .05 252);
   --primary: oklch(38.38% .1112 251.86);
   --primary-foreground: oklch(98.5% .008 250);
+  --banner: oklch(38.38% .1112 251.86);
+  --banner-foreground: oklch(98.5% .008 250);
   --secondary: oklch(95% .022 248);
   --secondary-foreground: oklch(32% .08 252);
   --muted: oklch(95% .012 250);
@@ -49,28 +78,30 @@
 }
 
 .dark {
-  --background: oklch(19% .045 255);
-  --foreground: oklch(96% .01 250);
-  --card: oklch(24% .05 255);
-  --card-foreground: oklch(96% .01 250);
-  --popover: oklch(24% .05 255);
-  --popover-foreground: oklch(96% .01 250);
-  --primary: oklch(72% .1 250);
-  --primary-foreground: oklch(18% .05 255);
-  --secondary: oklch(30% .05 255);
-  --secondary-foreground: oklch(96% .01 250);
-  --muted: oklch(30% .05 255);
-  --muted-foreground: oklch(75% .03 250);
-  --accent: oklch(62% .12 250);
-  --accent-foreground: oklch(18% .05 255);
-  --sand: oklch(27% .045 255);
-  --whatsapp: oklch(60% .14 155);
+  --background: oklch(15% .035 255);
+  --foreground: oklch(96% .008 250);
+  --card: oklch(20% .042 255);
+  --card-foreground: oklch(96% .008 250);
+  --popover: oklch(20% .042 255);
+  --popover-foreground: oklch(96% .008 250);
+  --primary: oklch(92% .035 245);
+  --primary-foreground: oklch(16% .045 255);
+  --banner: oklch(25% .085 252);
+  --banner-foreground: oklch(98% .006 250);
+  --secondary: oklch(23% .045 255);
+  --secondary-foreground: oklch(96% .008 250);
+  --muted: oklch(24% .042 255);
+  --muted-foreground: oklch(82% .022 250);
+  --accent: oklch(76% .12 245);
+  --accent-foreground: oklch(16% .045 255);
+  --sand: oklch(18.5% .038 255);
+  --whatsapp: oklch(54% .14 155);
   --whatsapp-foreground: oklch(99% 0 0);
   --destructive: oklch(70.4% .191 22.216);
   --destructive-foreground: oklch(98.4% .003 247.858);
-  --border: oklch(100% 0 0 / .12);
+  --border: oklch(100% 0 0 / .13);
   --input: oklch(100% 0 0 / .18);
-  --ring: oklch(62% .12 250);
+  --ring: oklch(76% .12 245);
 }
 
 html {
@@ -111,4 +142,14 @@ h1, h2, h3 {
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
 }

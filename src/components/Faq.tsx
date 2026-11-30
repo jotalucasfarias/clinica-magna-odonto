@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { EASING, containerVariants, itemVariants } from "@/config/motion";
+import { EASING, itemVariants } from "@/config/motion";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BlurText } from "@/components/ui/blur-text";
 
 interface FaqItem {
   question: string;
@@ -47,22 +49,23 @@ export function Faq() {
   return (
     <section id="duvidas" className="bg-secondary/60 py-20 md:py-28 overflow-hidden">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          <motion.p variants={itemVariants} className="eyebrow">
-            Perguntas frequentes
-          </motion.p>
-          <motion.h2
-            variants={itemVariants}
+        <div>
+          <BlurFade inView delay={0.04}>
+            <p className="eyebrow">Perguntas frequentes</p>
+          </BlurFade>
+          <BlurText
+            as="h2"
+            text="Dúvidas comuns"
+            effect="blur"
+            animateBy="words"
+            direction="bottom"
+            delay={55}
+            stepDuration={0.3}
+            blur={8}
+            distance={18}
             className="mt-4 text-3xl font-medium text-primary md:text-4xl"
-          >
-            Dúvidas comuns
-          </motion.h2>
-        </motion.div>
+          />
+        </div>
 
         <motion.div
           className="mt-10 divide-y divide-border border-y border-border"

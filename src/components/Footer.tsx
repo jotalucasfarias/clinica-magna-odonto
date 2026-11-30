@@ -26,7 +26,7 @@ export function Footer() {
               width={1153}
               height={457}
               sizes="(max-width: 640px) 110px, 130px"
-              className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-11"
+              className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] dark:brightness-0 dark:invert dark:opacity-95 sm:h-11"
             />
           </a>
           <p className="mt-3 text-sm text-muted-foreground">

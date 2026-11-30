@@ -1,8 +1,7 @@
 import React from "react";
-import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { SpecialtiesMarquee } from "@/components/SpecialtiesMarquee";
 import { About } from "@/components/About";
 import { Treatments } from "@/components/Treatments";
 import { Professional } from "@/components/Professional";
@@ -12,17 +11,6 @@ import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { StructuredData } from "@/components/StructuredData";
-
-export const metadata: Metadata = {
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
-  alternates: {
-    canonical: "/",
-  },
-  verification: {
-    google: "LKW638rO7q-SOxeXeJ37CFbCJdRZ_g08oaSdgOBm8-c",
-  },
-};
 
 export default function HomePage() {
   return (
@@ -36,6 +24,7 @@ export default function HomePage() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <SpecialtiesMarquee />
         <About />
         <Treatments />
         <Professional />

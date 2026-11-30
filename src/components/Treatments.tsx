@@ -12,7 +12,10 @@ import {
 import { motion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { EASING, SPRINGS, containerVariants, cardItemVariants, itemVariants } from "@/config/motion";
+import { EASING, SPRINGS } from "@/config/motion";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BlurText } from "@/components/ui/blur-text";
+import { Particles } from "@/components/ui/particles";
 
 export function Treatments() {
   const treatments = [
@@ -75,112 +78,109 @@ export function Treatments() {
   return (
     <section id="tratamentos" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <motion.div
-          className="max-w-2xl"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          <motion.p variants={itemVariants} className="eyebrow">
-            Tratamentos
-          </motion.p>
-          <motion.h2
-            variants={itemVariants}
+        <div className="max-w-2xl">
+          <BlurFade inView delay={0.04}>
+            <p className="eyebrow">Tratamentos</p>
+          </BlurFade>
+          <BlurText
+            as="h2"
+            text="Como podemos ajudá-lo a cuidar melhor do seu sorriso?"
+            effect="blur"
+            animateBy="words"
+            direction="bottom"
+            delay={45}
+            stepDuration={0.3}
+            blur={8}
+            distance={20}
             className="mt-4 text-3xl font-medium leading-tight text-primary md:text-5xl"
-          >
-            Como podemos ajudá-lo a cuidar melhor do seu sorriso?
-          </motion.h2>
-        </motion.div>
+          />
+        </div>
 
-        <motion.ul
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.07,
-                delayChildren: 0.1,
-              },
-            },
-          }}
-        >
-          {treatments.map((t) => (
-            <motion.li
-              key={t.num}
-              variants={cardItemVariants}
-              whileHover={{
-                y: -4,
-                transition: { duration: 0.25, ease: EASING.smoothOut },
-              }}
-              className="group flex flex-col rounded-2xl border border-border/80 bg-card p-7 shadow-xs transition-shadow duration-300 hover:border-accent/40 hover:shadow-lg hover:shadow-primary/5 md:p-9"
-            >
-              <div className="flex items-start justify-between">
-                <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
-                  {t.icon}
-                </span>
-                <span className="font-display text-sm text-muted-foreground">{t.num}</span>
-              </div>
-              <h3 className="mt-6 text-2xl font-medium text-primary transition-colors duration-200 group-hover:text-primary">
-                {t.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
-              <p className="mt-4 border-l-2 border-accent pl-3 text-sm text-foreground">
-                {t.highlight}
-              </p>
-              <a
-                href={t.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/cta mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-whatsapp hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {treatments.map((t, idx) => (
+            <li key={t.num} className="flex">
+              <BlurFade
+                inView
+                delay={0.06 + idx * 0.06}
+                duration={0.5}
+                offset={16}
+                className="flex w-full"
               >
-                <WhatsAppIcon className="fill-current size-4 transition-transform duration-200 group-hover/cta:scale-110" />
-                <span>{t.cta}</span>
-                <span className="sr-only">(abre o WhatsApp)</span>
-              </a>
-            </motion.li>
+                <motion.div
+                  whileHover={{
+                    y: -5,
+                    transition: { duration: 0.25, ease: EASING.smoothOut },
+                  }}
+                  className="group flex w-full flex-col rounded-2xl border border-border/80 bg-card p-7 shadow-xs transition-all duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-primary/8 md:p-9"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
+                      {t.icon}
+                    </span>
+                    <span className="font-display text-sm text-muted-foreground">{t.num}</span>
+                  </div>
+                  <h3 className="mt-6 text-2xl font-medium text-primary transition-colors duration-200 group-hover:text-primary">
+                    {t.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
+                  <p className="mt-4 border-l-2 border-accent pl-3 text-sm text-foreground">
+                    {t.highlight}
+                  </p>
+                  <a
+                    href={t.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/cta mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-whatsapp dark:text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+                  >
+                    <WhatsAppIcon className="fill-current size-4 transition-transform duration-200 group-hover/cta:scale-110" />
+                    <span>{t.cta}</span>
+                    <span className="sr-only">(abre o WhatsApp)</span>
+                  </a>
+                </motion.div>
+              </BlurFade>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: EASING.smoothOut }}
-          className="mt-10 flex flex-col gap-6 rounded-3xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center md:justify-between md:p-10 shadow-lg shadow-primary/10"
-        >
-          <div>
-            <p className="text-sm text-primary-foreground/85">Também realizamos</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              <li className="rounded-full border border-primary-foreground/25 px-4 py-1.5 text-sm transition-colors hover:border-primary-foreground/50 hover:bg-primary-foreground/5">
-                Clareamento dental
-              </li>
-              <li className="rounded-full border border-primary-foreground/25 px-4 py-1.5 text-sm transition-colors hover:border-primary-foreground/50 hover:bg-primary-foreground/5">
-                Limpeza profunda
-              </li>
-              <li className="rounded-full border border-primary-foreground/25 px-4 py-1.5 text-sm transition-colors hover:border-primary-foreground/50 hover:bg-primary-foreground/5">
-                Extrações dentárias
-              </li>
-            </ul>
+        <BlurFade inView delay={0.12} duration={0.55} offset={16}>
+          <div className="relative mt-10 flex flex-col gap-6 overflow-hidden rounded-3xl bg-banner p-8 text-banner-foreground dark:border dark:border-primary/20 md:flex-row md:items-center md:justify-between md:p-10 shadow-lg shadow-primary/10">
+            <Particles
+              className="absolute inset-0 opacity-45"
+              quantity={28}
+              ease={60}
+              staticity={55}
+              size={0.45}
+              color="#ffffff"
+            />
+            <div className="relative z-10">
+              <p className="text-sm text-banner-foreground/85">Também realizamos</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                <li className="rounded-full border border-banner-foreground/25 bg-banner-foreground/5 px-4 py-1.5 text-sm backdrop-blur-xs transition-colors hover:border-banner-foreground/50 hover:bg-banner-foreground/10">
+                  Clareamento dental
+                </li>
+                <li className="rounded-full border border-banner-foreground/25 bg-banner-foreground/5 px-4 py-1.5 text-sm backdrop-blur-xs transition-colors hover:border-banner-foreground/50 hover:bg-banner-foreground/10">
+                  Limpeza profunda
+                </li>
+                <li className="rounded-full border border-banner-foreground/25 bg-banner-foreground/5 px-4 py-1.5 text-sm backdrop-blur-xs transition-colors hover:border-banner-foreground/50 hover:bg-banner-foreground/10">
+                  Extrações dentárias
+                </li>
+              </ul>
+            </div>
+            <motion.a
+              href={siteConfig.whatsappLinks.recommendation}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -1.5, scale: 1.015 }}
+              whileTap={{ scale: 0.98 }}
+              transition={SPRINGS.button}
+              className="relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold bg-banner-foreground text-banner hover:opacity-95 shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <WhatsAppIcon className="size-5 fill-current" />
+              Não sabe qual escolher? Fale conosco
+              <span className="sr-only">(abre o WhatsApp em nova aba)</span>
+            </motion.a>
           </div>
-          <motion.a
-            href={siteConfig.whatsappLinks.recommendation}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -1.5, scale: 1.015 }}
-            whileTap={{ scale: 0.98 }}
-            transition={SPRINGS.button}
-            className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold bg-background text-primary hover:bg-sand shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <WhatsAppIcon className="size-5 fill-current" />
-            Não sabe qual escolher? Fale conosco
-            <span className="sr-only">(abre o WhatsApp em nova aba)</span>
-          </motion.a>
-        </motion.div>
+        </BlurFade>
       </div>
     </section>
   );
