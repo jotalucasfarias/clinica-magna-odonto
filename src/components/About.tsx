@@ -31,7 +31,7 @@ export function About() {
         <BlurFade inView delay={0.08} duration={0.6} offset={18} blur="8px">
           <div className="relative overflow-hidden rounded-3xl shadow-md shadow-primary/5">
             <Image
-              src="/images/recepcao.jpg"
+              src="/images/recepcao.webp"
               alt="Recepção acolhedora e moderna da clínica Magna Odonto"
               width={1040}
               height={780}

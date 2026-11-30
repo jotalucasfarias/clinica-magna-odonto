@@ -96,7 +96,7 @@ export function Hero() {
         <div className="relative md:col-span-6 lg:col-span-7">
           <div className="relative overflow-hidden rounded-[2rem] md:rounded-tl-[8rem] shadow-xl shadow-primary/5">
             <Image
-              src="/images/clinica.jpg"
+              src="/images/clinica.webp"
               alt="Consultório odontológico da clínica Magna Odonto equipado para atendimentos"
               width={1040}
               height={780}
